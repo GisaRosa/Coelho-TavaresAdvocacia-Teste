@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0A163C;
+  --color-navy-deep: #060E28;
+  --color-navy-mid: #122459;
+  --color-gold: #F4DBA7;
+  --color-gold-soft: #FAF2E1;
+  --color-paper: #F4F6FA;
+  --color-white: #FFFFFF;
+
+  --font-display: "Anton", "Archivo Black", Impact, sans-serif;
+  --font-impact: "Archivo Black", "Anton", sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-white);
+    color: var(--color-navy);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  .surface-light :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial Typography Utilities (Zero Serifs) */
+.font-editorial {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: 0.012em;
+  font-weight: 400;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.font-editorial-wide {
+  font-family: var(--font-impact);
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.font-eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* Standardized Square Architectural Button (identical size on desktop & mobile, zero borders, zero radius) */
+.btn-ct {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 17.5rem;
+  max-width: 100%;
+  height: 3.25rem;
+  padding-inline: 1.5rem;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  text-decoration: none;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Standard Editorial Container */
+.editorial-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1400px;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 390px) {
+  .editorial-container {
+    padding-inline: 1.375rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .editorial-container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .editorial-container {
+    padding-inline: 3.5rem;
+  }
+}
+
+/* Geometric silhouettes inspired by the official CT monogram slant (~24.57 deg) */
+@media (min-width: 1024px) {
+  .clip-ct-right {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 4rem) 100%, 0 100%);
+  }
+
+  .clip-ct-left {
+    clip-path: polygon(4rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+.clip-ct-notch {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.25rem), calc(100% - 1.5rem) 100%, 0 100%);
+}
+
+/* Subtle textile trama texture inspired by the Agreste garment weave (no decorative lines) */
+.bg-trama-navy {
+  background-color: var(--color-navy);
+  background-image:
+    repeating-linear-gradient(
+      114.57deg,
+      rgba(244, 219, 167, 0.025) 0px,
+      rgba(244, 219, 167, 0.025) 2px,
+      transparent 2px,
+      transparent 18px
+    );
+}
+
+.bg-trama-light {
+  background-color: var(--color-paper);
+  background-image:
+    repeating-linear-gradient(
+      114.57deg,
+      rgba(10, 22, 60, 0.022) 0px,
+      rgba(10, 22, 60, 0.022) 2px,
+      transparent 2px,
+      transparent 18px
+    );
+}
+
+/* Documentary Photography Brand Color Grading */
+.photo-grade-navy {
+  filter: contrast(1.06) saturate(0.88);
+}
